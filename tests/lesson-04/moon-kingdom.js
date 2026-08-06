@@ -4,15 +4,28 @@ const characters = [
     {name: "Hoa", level: 11, health: 2000},
     {name: "Binh", level: 13, health: 300}
     ];
-const charactersPowerUp = characters.map(chars => ({
-    name: chars.name.toUpperCase(),
-    level: chars.level * 2,
-    health: chars.health * 3
-}));
+// const charactersPowerUp = characters.map(chars => ({
+//     name: chars.name.toUpperCase(),
+//     level: chars.level * 2,
+//     health: chars.health * 3
+// }));
+
+function createCharacters(characters) {
+    return characters
+    .map(chars => ({
+        name: chars.name.toUpperCase(),
+        level: chars.level * 2,
+        health: chars.health * 3
+    }));
+
+}
+const charactersPowerUp = createCharacters(characters);
 console.log(charactersPowerUp);
 
 const possibleWinners = characters.filter(chars => chars.health > 1000);
 console.log(possibleWinners);
+
+
 
 const players = [
     {name: "Mario", score: 1000},
@@ -21,14 +34,27 @@ const players = [
     {name: "Yoshi", score: 800},
     {name: "Phong", score: 500},  
 ];
-//Sắp xếp từ cao đến thấp
-players.sort((a, b) => b.score - a.score); 
+// //Sắp xếp từ cao đến thấp
+// players.sort((a, b) => b.score - a.score); 
+// //Thêm huy chương
+// const medals = ["🥇", "🥈", "🥉"];
+// players.forEach((player, index) => {
+//     const rank = index + 1;
+//     const medal = index < 3 ? medals[index] : " ";
+// console.log(`${medal} ${rank}. ${player.name} - ${player.score}pts`);
+// });
+
+function displayRanking(players) {
+    //Sắp xếp từ cao đến thấp
+const sortplayers = [...players].sort((a, b) => b.score - a.score); 
 //Thêm huy chương
 const medals = ["🥇", "🥈", "🥉"];
-players.forEach((player, index) => {
+sortplayers.forEach((player, index) => {
     const rank = index + 1;
     const medal = index < 3 ? medals[index] : " ";
 console.log(`${medal} ${rank}. ${player.name} - ${player.score}pts`);
 });
+}
+displayRanking(players);
 
 
