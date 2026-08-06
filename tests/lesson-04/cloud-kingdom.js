@@ -2,12 +2,13 @@ let powerUp = "mushroom";
 let effect = '';
 if (powerUp === 'mushroom') {
     effect = 'Mario becomes Super!';
-} if (powerUp === 'flower') {
+}else if (powerUp === 'flower') {
     effect = 'Mario can shoot fireballs';
-} if (powerUp === 'star') {
+}else if (powerUp === 'star') {
     effect = 'Mario is invincible!';
-} if (powerUp === 'none') {
+}else if (powerUp === 'none') {
     effect = 'Mario is normal';
 } else {
     effect = 'Unknown power-up';
 }
+console.log(effect);
